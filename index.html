@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voyanta | Luxury Travel Crafted for You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar" id="home">
+      <div class="container nav-wrap">
+        <div class="brand">Voyanta</div>
+        <nav class="main-nav">
+          <a href="#destinations">Destinations</a>
+          <a href="#planner">Planner</a>
+          <a href="#experiences">Experiences</a>
+          <a href="#book">Book</a>
+        </nav>
+        <button class="btn btn-small" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="overlay"></div>
+      <div class="container hero-content">
+        <p class="pill">Your next story starts here</p>
+        <h1>Plan unforgettable journeys with real-time pricing and curated adventures.</h1>
+        <p>
+          Explore premium destinations, build day-by-day itineraries, and reserve your entire trip in minutes.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#planner">Start Planning</a>
+          <a class="btn btn-ghost" href="#destinations">Browse Destinations</a>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="section" id="destinations">
+        <div class="container">
+          <div class="section-head">
+            <h2>Trending Destinations</h2>
+            <div class="filters" role="group" aria-label="Destination filters">
+              <button class="chip active" data-filter="all">All</button>
+              <button class="chip" data-filter="beach">Beach</button>
+              <button class="chip" data-filter="city">City</button>
+              <button class="chip" data-filter="nature">Nature</button>
+              <button class="chip" data-filter="culture">Culture</button>
+            </div>
+          </div>
+          <div class="grid cards" id="destinationGrid"></div>
+        </div>
+      </section>
+
+      <section class="section alt" id="planner">
+        <div class="container planner-wrap">
+          <div>
+            <h2>Interactive Trip Planner</h2>
+            <p>
+              Select destinations and activities to generate a smart estimate. Adjust nights and travelers to fit your style.
+            </p>
+            <form id="plannerForm" class="planner-form">
+              <label>
+                Destination
+                <select id="destinationSelect" required></select>
+              </label>
+              <label>
+                Nights
+                <input type="number" id="nights" min="1" max="30" value="5" required />
+              </label>
+              <label>
+                Travelers
+                <input type="number" id="travelers" min="1" max="10" value="2" required />
+              </label>
+              <fieldset>
+                <legend>Experiences</legend>
+                <label><input type="checkbox" value="wellness" /> Wellness Retreat (+$240)</label>
+                <label><input type="checkbox" value="food" /> Culinary Tour (+$180)</label>
+                <label><input type="checkbox" value="adventure" /> Adventure Pack (+$300)</label>
+                <label><input type="checkbox" value="photography" /> Photography Session (+$150)</label>
+              </fieldset>
+              <button type="submit" class="btn">Generate Estimate</button>
+            </form>
+          </div>
+          <aside class="quote-card" aria-live="polite">
+            <h3>Estimated Cost</h3>
+            <p id="estimate">$0</p>
+            <ul id="breakdown"></ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="experiences">
+        <div class="container">
+          <h2>Signature Experiences</h2>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </section>
+
+      <section class="section alt" id="book">
+        <div class="container booking">
+          <div>
+            <h2>Secure Your Trip</h2>
+            <p>Complete a sample booking flow with validation and confirmation.</p>
+          </div>
+          <form id="bookingForm" class="booking-form">
+            <label>
+              Full Name
+              <input type="text" id="name" required minlength="3" />
+            </label>
+            <label>
+              Email
+              <input type="email" id="email" required />
+            </label>
+            <label>
+              Departure Date
+              <input type="date" id="date" required />
+            </label>
+            <label>
+              Preferred Destination
+              <select id="bookDestination" required></select>
+            </label>
+            <button type="submit" class="btn">Confirm Reservation</button>
+            <p id="confirmation" class="confirmation"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>© 2026 Voyanta Travel Co. Crafted for dreamers and explorers.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
